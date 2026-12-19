@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LingoBridge | Break Language Barriers. Connect the World.</title>
+  <meta name="description" content="LingoBridge is a modern, fast language translator with voice input, text-to-speech, history and favourites." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%232f6bff'/%3E%3Cpath d='M7 26Q20 8 33 26M7 29h26' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="lbGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2f6bff" />
+        <stop offset="1" stop-color="#22d3ee" />
+      </linearGradient>
+    </defs>
+    <symbol id="i-logo" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="12" fill="url(#lbGrad)" />
+      <path d="M7 26Q20 8 33 26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+      <path d="M7 29h26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+      <path d="M13 22v7M20 17.5V29M27 22v7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8" />
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M17 3l4 4-4 4M21 7H7M7 21l-4-4 4-4M3 17h14" /></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v4" /></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" /></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" /></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z" /></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z" /></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2l-1.1 1.1 6.4 3.6-3.4 3.4-3-.5L2.6 15l4 1.5L8 20.5l1.2-.7-.4-3 3.4-3.4 3.6 6.4z" /></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" /></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" /></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M22 6l-10 7L2 6" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><path d="M21 21l-4.3-4.3" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" /></symbol>
+    <symbol id="i-reuse" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5" /></symbol>
+  </svg>
+
+  <!-- Navigation -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="LingoBridge home">
+        <svg class="logo-mark" aria-hidden="true"><use href="#i-logo" /></svg>
+        <span class="brand-name">Lingo<span>Bridge</span></span>
+      </a>
+      <nav id="navLinks" class="nav-links" aria-label="Main navigation">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#translator" data-nav="translator">Translator</a>
+        <a href="#features" data-nav="features">Features</a>
+        <a href="#languages" data-nav="languages">Languages</a>
+        <a href="#history" data-nav="history">History</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch to light mode"></button>
+        <button id="menuToggle" class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg class="icon"><use href="#i-menu" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="pill"><svg class="icon"><use href="#i-bolt" /></svg> Instant translation, no sign-up</span>
+          <h1>Break Language Barriers. <span class="grad-text">Connect the World.</span></h1>
+          <p class="lead">LingoBridge turns conversations, studies and business messages into any language you need, with voice input, spoken playback and a private history that stays on your device.</p>
+          <div class="hero-cta">
+            <a href="#translator" class="btn btn-primary">Start translating <svg class="icon"><use href="#i-arrow" /></svg></a>
+            <a href="#features" class="btn btn-ghost">Explore features</a>
+          </div>
+          <ul class="stats">
+            <li><strong id="statLangs">28</strong><span>Languages</span></li>
+            <li><strong>Auto</strong><span>Language detection</span></li>
+            <li><strong>100%</strong><span>Private history</span></li>
+          </ul>
+        </div>
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="globe-card glass">
+            <svg class="globe-icon"><use href="#i-globe" /></svg>
+            <span class="chip c1">தமிழ்</span>
+            <span class="chip c2">हिन्दी</span>
+            <span class="chip c3">日本語</span>
+            <span class="chip c4">العربية</span>
+            <span class="chip c5">Español</span>
+            <span class="chip c6">Français</span>
+            <span class="chip c7">తెలుగు</span>
+            <span class="chip c8">中文</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSLATOR -->
+    <section id="translator" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Translator</span>
+          <h2>Translate anything, instantly</h2>
+          <p>Type, paste or speak your text, choose your languages and let LingoBridge do the rest.</p>
+        </div>
+
+        <div class="translator glass reveal">
+          <div class="lang-bar">
+            <div class="select-wrap">
+              <label for="sourceLang">From</label>
+              <select id="sourceLang"></select>
+            </div>
+            <button id="swapBtn" class="icon-btn swap" type="button" aria-label="Swap languages" title="Swap languages">
+              <svg class="icon"><use href="#i-swap" /></svg>
+            </button>
+            <div class="select-wrap">
+              <label for="targetLang">To</label>
+              <select id="targetLang"></select>
+            </div>
+          </div>
+
+          <div class="panels">
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">Original text</span>
+                <div class="panel-tools">
+                  <button id="micBtn" class="icon-btn sm" type="button" aria-label="Voice input" title="Voice input"><svg class="icon"><use href="#i-mic" /></svg></button>
+                  <button id="speakSrcBtn" class="icon-btn sm" type="button" aria-label="Listen to original text" title="Listen to original"><svg class="icon"><use href="#i-speaker" /></svg></button>
+                  <button id="clearBtn" class="icon-btn sm" type="button" aria-label="Clear text" title="Clear"><svg class="icon"><use href="#i-trash" /></svg></button>
+                </div>
+              </div>
+              <textarea id="sourceText" maxlength="5000" placeholder="Type or paste text here…" aria-label="Text to translate"></textarea>
+              <div class="panel-foot">
+                <span id="detectedLabel" class="detected" hidden></span>
+                <span class="counter"><span id="wordCount">0 words</span> · <span id="charCount">0 / 5000</span></span>
+              </div>
+            </div>
+
+            <div class="panel panel-out">
+              <div class="panel-head">
+                <span class="panel-title">Translation</span>
+                <div class="panel-tools">
+                  <button id="speakOutBtn" class="icon-btn sm" type="button" aria-label="Listen to translation" title="Listen to translation" disabled><svg class="icon"><use href="#i-speaker" /></svg></button>
+                  <button id="favBtn" class="icon-btn sm" type="button" aria-label="Save to favourites" title="Save to favourites" disabled><svg class="icon"><use href="#i-star" /></svg></button>
+                  <button id="copyBtn" class="icon-btn sm" type="button" aria-label="Copy translation" title="Copy translation" disabled><svg class="icon"><use href="#i-copy" /></svg></button>
+                </div>
+              </div>
+              <div id="output" class="output empty" aria-live="polite">Your translation will appear here.</div>
+            </div>
+          </div>
+
+          <div id="statusBox" class="status" role="alert" hidden></div>
+
+          <div class="action-row">
+            <button id="translateBtn" class="btn btn-primary btn-lg" type="button">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn-label">Translate</span>
+            </button>
+            <span class="hint">Tip: press Ctrl + Enter to translate</span>
+          </div>
+
+          <div class="recent">
+            <span class="recent-title">Recent language pairs</span>
+            <div id="recentPairs" class="recent-list"></div>
+          </div>
+        </div>
+
+        <div class="phrases glass reveal">
+          <div class="phrases-head">
+            <h3>Quick phrases</h3>
+            <div id="phraseTabs" class="tabs" role="tablist" aria-label="Phrase categories"></div>
+          </div>
+          <div id="phraseList" class="phrase-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Features</span>
+          <h2>Built for real conversations</h2>
+          <p>Everything you need to translate with confidence, packed into one clean workspace.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card reveal"><div class="f-icon"><svg class="icon"><use href="#i-globe" /></svg></div><h3>Automatic detection</h3><p>Not sure what language you are reading? Let LingoBridge work it out.</p></article>
+          <article class="card reveal"><div class="f-icon"><svg class="icon"><use href="#i-mic" /></svg></div><h3>Voice input</h3><p>Speak naturally and watch your words turn into text, where your browser supports it.</p></article>
+          <article class="card reveal"><div class="f-icon"><svg class="icon"><use href="#i-speaker" /></svg></div><h3>Text-to-speech</h3><p>Listen to the original and the translation to learn pronunciation.</p></article>
+          <article class="card reveal"><div class="f-icon"><svg class="icon"><use href="#i-history" /></svg></div><h3>Translation history</h3><p>Every translation is saved on your device so you can reuse it in a click.</p></article>
+          <article class="card reveal"><div class="f-icon"><svg class="icon"><use href="#i-star" /></svg></div><h3>Favourites</h3><p>Star the translations you rely on and keep them one tap away.</p></article>
+          <article class="card reveal"><div class="f-icon"><svg class="icon"><use href="#i-copy" /></svg></div><h3>One-click copy</h3><p>Copy the finished translation to your clipboard instantly.</p></article>
+          <article class="card reveal"><div class="f-icon"><svg class="icon"><use href="#i-swap" /></svg></div><h3>Quick swap and recents</h3><p>Flip languages instantly or jump back to a recent language pair.</p></article>
+          <article class="card reveal"><div class="f-icon"><svg class="icon"><use href="#i-chat" /></svg></div><h3>Phrase categories</h3><p>Ready-made phrases for travel, education, business and daily life.</p></article>
+          <article class="card reveal"><div class="f-icon"><svg class="icon"><use href="#i-sun" /></svg></div><h3>Dark and light mode</h3><p>Pick the theme that is easiest on your eyes. LingoBridge remembers it.</p></article>
+          <article class="card reveal"><div class="f-icon"><svg class="icon"><use href="#i-shield" /></svg></div><h3>Private by design</h3><p>History, favourites and settings live in your browser, never on our servers.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGUAGE LIBRARY -->
+    <section id="languages" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Language Library</span>
+          <h2>Explore supported languages</h2>
+          <p>Select any language to set it as your translation target.</p>
+        </div>
+        <div class="search-box reveal">
+          <svg class="icon"><use href="#i-search" /></svg>
+          <input id="libSearch" type="search" placeholder="Search by name or code…" aria-label="Search languages" />
+        </div>
+        <div id="libGrid" class="lib-grid"></div>
+        <p id="libEmpty" class="empty-note" hidden>No languages match your search.</p>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="section alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Translation History</span>
+          <h2>Pick up where you left off</h2>
+          <p>Saved only in this browser. Reuse, favourite or delete anything.</p>
+        </div>
+        <div class="history-bar reveal">
+          <div id="historyTabs" class="tabs" role="tablist" aria-label="History views">
+            <button type="button" role="tab" class="tab active" data-view="history" aria-selected="true">History</button>
+            <button type="button" role="tab" class="tab" data-view="favourites" aria-selected="false">Favourites</button>
+          </div>
+          <button id="clearHistoryBtn" class="btn btn-ghost btn-sm" type="button"><svg class="icon"><use href="#i-trash" /></svg> Clear this list</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="reveal">
+          <span class="eyebrow">About LingoBridge</span>
+          <h2>A bridge between people, not just words</h2>
+          <p>LingoBridge was created to make everyday communication across languages simple, fast and respectful. Whether you are a student reading research in another language, a traveller finding your way, or a team writing to customers abroad, the goal is the same: clear understanding with no friction.</p>
+          <p>Translations are produced by a real machine-translation service. Like all machine translation, results are very good for everyday text but may miss nuance, so double-check anything legal, medical or otherwise critical with a professional.</p>
+        </div>
+        <div class="about-cards reveal">
+          <div class="card"><strong>Fast</strong><p>Results in seconds with a clean, distraction-free workspace.</p></div>
+          <div class="card"><strong>Private</strong><p>Your history and favourites never leave your browser.</p></div>
+          <div class="card"><strong>Flexible</strong><p>Switch translation providers by editing one setting.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section alt">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <span class="eyebrow">Contact</span>
+          <h2>Let's talk</h2>
+          <p>Questions, feedback or a language you would like to see? Send a message and your email app will open with everything filled in.</p>
+          <p class="contact-line"><svg class="icon"><use href="#i-mail" /></svg> <span id="contactEmailText"></span></p>
+        </div>
+        <form id="contactForm" class="card form reveal" novalidate>
+          <div class="field">
+            <label for="cName">Your name</label>
+            <input id="cName" type="text" autocomplete="name" />
+            <small class="err" data-for="cName"></small>
+          </div>
+          <div class="field">
+            <label for="cEmail">Your email</label>
+            <input id="cEmail" type="email" autocomplete="email" />
+            <small class="err" data-for="cEmail"></small>
+          </div>
+          <div class="field">
+            <label for="cMessage">Message</label>
+            <textarea id="cMessage" rows="5"></textarea>
+            <small class="err" data-for="cMessage"></small>
+          </div>
+          <button class="btn btn-primary" type="submit">Send message <svg class="icon"><use href="#i-send" /></svg></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="brand" aria-label="LingoBridge home">
+        <svg class="logo-mark" aria-hidden="true"><use href="#i-logo" /></svg>
+        <span class="brand-name">Lingo<span>Bridge</span></span>
+      </a>
+      <p>Break Language Barriers. Connect the World.</p>
+      <a href="#top" class="to-top">Back to top</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
